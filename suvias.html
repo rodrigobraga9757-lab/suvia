@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sophia Cavalcanti ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+h1{
+font-size:4rem;
+text-shadow:0 0 20px rgba(255,255,255,.5);
+}
+
+.subtitle{
+font-size:1.3rem;
+margin-top:15px;
+}
+
+img{
+width:280px;
+height:280px;
+object-fit:cover;
+border-radius:50%;
+border:5px solid white;
+margin:25px 0;
+box-shadow:0 0 40px rgba(255,255,255,.4);
+}
+
+.section{
+padding:80px 20px;
+max-width:1000px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:25px;
+margin:20px 0;
+box-shadow:0 0 25px rgba(0,0,0,.2);
+}
+
+.counter{
+font-size:2rem;
+font-weight:bold;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:1rem;
+margin-top:20px;
+background:white;
+color:#ff4f8b;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.timeline{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.timeline-item{
+background:rgba(255,255,255,.2);
+padding:20px;
+border-radius:15px;
+}
+
+#typing{
+font-size:1.2rem;
+line-height:1.8;
+}
+
+.heart{
+position:fixed;
+color:red;
+animation:fall linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+from{
+transform:translateY(-100px);
+opacity:1;
+}
+to{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+
+.secret{
+display:none;
+margin-top:20px;
+font-size:1.2rem;
+}
+
+footer{
+text-align:center;
+padding:50px;
+font-size:1rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+<h1>❤️ Sophia Cavalcanti ❤️</h1>
+
+<img src="sophia.jpg" alt="Sophia">
+
+<p class="subtitle">
+A mulher mais incrível que já apareceu na minha vida.
+</p>
+
+</div>
+
+<div class="section">
+
+<div class="card">
+<h2>⏳ Nosso Tempo Juntos</h2>
+<br>
+<div class="counter" id="contador"></div>
+</div>
+
+<div class="card">
+<h2>💌 Carta Para Sophia</h2>
+<br>
+<p id="typing"></p>
+</div>
+
+<div class="card">
+<h2>✨ Algumas Verdades</h2>
+<br>
+<p id="frase"></p>
+<button onclick="novaFrase()">Mostrar Outra</button>
+</div>
+
+<div class="card">
+<h2>📖 Nossa História</h2>
+<br>
+
+<div class="timeline">
+
+<div class="timeline-item">
+❤️ O dia em que começamos nossa história.
+</div>
+
+<div class="timeline-item">
+😊 As primeiras conversas que viraram rotina.
+</div>
+
+<div class="timeline-item">
+🥰 Os momentos que me fizeram ter certeza de que você é especial.
+</div>
+
+<div class="timeline-item">
+💍 Apenas o começo de muitos capítulos.
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🔐 Mensagem Secreta</h2>
+
+<button onclick="mostrarSegredo()">
+Desbloquear
+</button>
+
+<div class="secret" id="segredo">
+Sophia, vou entupir seu cu de porra. ❤️
+</div>
+
+</div>
+
+</div>
+
+<footer>
+Feito com ❤️ por bebezito para zuvia
+</footer>
+
+<script>
+
+// CONTADOR
+
+const inicio = new Date("2026-01-16");
+
+function atualizarContador(){
+
+const agora = new Date();
+
+const diff = agora - inicio;
+
+const dias = Math.floor(diff/(1000*60*60*24));
+
+const horas = Math.floor(diff/(1000*60*60)%24);
+
+const minutos = Math.floor(diff/(1000*60)%60);
+
+document.getElementById("contador").innerHTML =
+`${dias} dias, ${horas} horas e ${minutos} minutos`;
+}
+
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+
+// EFEITO DIGITAÇÃO
+
+const texto =
+`Sophia,
+
+Já são 5 meses ao seu lado e, mesmo assim, você continua conseguindo me surpreender. Sua beleza chama atenção, mas é o seu jeito, seu carinho, sua companhia e tudo aquilo que você é que realmente fazem você ser única.
+
+Obrigado por cada conversa, cada sorriso e cada momento vivido juntos.
+
+Eu te amo. ❤️`;
+
+let i = 0;
+
+function escrever(){
+
+if(i < texto.length){
+
+document.getElementById("typing").innerHTML += texto.charAt(i);
+
+i++;
+
+setTimeout(escrever,40);
+
+}
+
+}
+
+escrever();
+
+
+// FRASES
+
+const frases = [
+
+"Seu sorriso melhora qualquer dia.",
+
+"Você é a melhor parte da minha rotina.",
+
+"Cada momento com você vale a pena.",
+
+"Você é linda por fora e por dentro.",
+
+"Seu olhar me acalma.",
+
+"Você faz minha vida mais feliz.",
+
+"Eu escolheria você novamente."
+
+];
+
+function novaFrase(){
+
+const frase =
+frases[Math.floor(Math.random()*frases.length)];
+
+document.getElementById("frase").innerHTML = frase;
+
+}
+
+novaFrase();
+
+
+// SEGREDO
+
+function mostrarSegredo(){
+
+document.getElementById("segredo").style.display="block";
+
+}
+
+
+// CORAÇÕES
+
+setInterval(()=>{
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*40)+"px";
+
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+},300);
+
+</script>
+
+</body>
+</html>
